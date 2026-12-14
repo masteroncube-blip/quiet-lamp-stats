@@ -274,7 +274,7 @@ async function tick(force){if(S.busy||!own||!mcp||!db||!S.loaded)return;const t=
 $("refresh").addEventListener("click",()=>tick(true));
 function fallback(){if(!S.ig&&!S.yt&&SNAP)Object.assign(S,SNAP,{old:true});S.late=true;draw()}
 /* On ordinary web hosting the numbers come from the live server at LIVE, or from data.json when there is none or it is down. */
-const LIVE="";
+const LIVE="https://quiet-lamp-live.quietlamp.workers.dev";
 async function grab(u){try{const r=await fetch(u,{cache:"no-store",signal:AbortSignal.timeout(15e3)});if(!r.ok)return null;const d=await r.json();return d.ig&&d.yt?d:null}catch{return null}}
 async function web(){const l=LIVE?await grab(LIVE+"/data"):null,d=l||await grab("data.json?"+Math.floor(Date.now()/MIN));if(!d)return false;if(!l&&S.live)return true;Object.assign(S,d,{old:false,loaded:true,web:true,live:!!l});draw();return true}
 async function beat(){if(document.hidden||!LIVE)return;const d=await grab(LIVE+"/live");if(d){Object.assign(S,d);draw()}}
